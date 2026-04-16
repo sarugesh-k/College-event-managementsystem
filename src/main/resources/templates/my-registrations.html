@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Registrations')}"></head>
+<body>
+<div class="page-shell">
+    <div th:replace="~{fragments/layout :: navbar('registrations')}"></div>
+    <div th:replace="~{fragments/layout :: flashMessages}"></div>
+
+    <main class="page-content">
+        <section class="glass-panel">
+            <p class="eyebrow">Student Lookup</p>
+            <h1>My registrations</h1>
+            <form th:action="@{/my-registrations}" method="get" class="search-bar">
+                <input type="email" name="email" th:value="${email}" placeholder="Enter your email to view registrations">
+                <button class="btn btn-primary" type="submit">View Registrations</button>
+            </form>
+        </section>
+
+        <section class="card-grid" th:if="${!#lists.isEmpty(registrations)}">
+            <article class="event-card glass-panel" th:each="registration : ${registrations}">
+                <div class="card-topline">
+                    <span class="pill" th:text="${registration.event.type}">Type</span>
+                    <span class="muted" th:text="${#temporals.format(registration.registeredAt, 'dd MMM yyyy')}">Registered</span>
+                </div>
+                <h3 th:text="${registration.event.title}">Title</h3>
+                <p class="card-description" th:text="${registration.event.description}">Description</p>
+                <div class="event-meta">
+                    <span th:text="${#temporals.format(registration.event.date, 'dd MMM yyyy, hh:mm a')}">Date</span>
+                    <span th:text="${registration.department}">Department</span>
+                </div>
+                <div class="card-actions">
+                    <a class="btn btn-ghost" th:href="@{/events/{id}(id=${registration.event.id})}">View Event</a>
+                    <a class="btn btn-secondary"
+                       th:if="${registration.event.date.isBefore(now)}"
+                       th:href="@{/events/{id}/feedback(id=${registration.event.id})}">Leave Feedback</a>
+                </div>
+            </article>
+        </section>
+
+        <section class="empty-state glass-panel" th:if="${#lists.isEmpty(registrations)}">
+            <h3>No registrations found yet</h3>
+            <p>Use the email you registered with, and your upcoming events will appear here.</p>
+        </section>
+    </main>
+</div>
+</body>
+</html>

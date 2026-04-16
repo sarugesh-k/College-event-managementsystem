@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Dashboard')}"></head>
+<body>
+<div class="page-shell">
+    <div th:replace="~{fragments/layout :: navbar('admin')}"></div>
+    <div th:replace="~{fragments/layout :: flashMessages}"></div>
+
+    <main class="page-content">
+        <section class="glass-panel admin-header">
+            <div>
+                <p class="eyebrow">Admin Dashboard</p>
+                <h1>Manage event operations</h1>
+                <p class="hero-text">Create events, adjust schedules, track registrations, and monitor department-level participation.</p>
+            </div>
+            <a class="btn btn-primary" th:href="@{/admin/events/new}">Create New Event</a>
+        </section>
+
+        <section class="glass-panel">
+            <form th:action="@{/admin/events}" th:object="${filter}" method="get" class="filter-grid">
+                <div class="floating-field">
+                    <input th:field="*{date}" type="date" placeholder=" ">
+                    <label>Date</label>
+                </div>
+                <div class="floating-field">
+                    <input th:field="*{department}" type="text" placeholder=" ">
+                    <label>Department</label>
+                </div>
+                <div class="floating-field">
+                    <input th:field="*{type}" type="text" placeholder=" ">
+                    <label>Event Type</label>
+                </div>
+                <button class="btn btn-secondary" type="submit">Apply Filters</button>
+            </form>
+        </section>
+
+        <section class="dashboard-grid" th:if="${!#lists.isEmpty(eventViews)}">
+            <article class="glass-panel dashboard-card" th:each="eventView : ${eventViews}">
+                <div class="card-topline">
+                    <span class="pill" th:text="${eventView.event.type}">Type</span>
+                    <span class="muted" th:text="${#temporals.format(eventView.event.date, 'dd MMM yyyy, hh:mm a')}">Date</span>
+                </div>
+                <h2 th:text="${eventView.event.title}">Title</h2>
+                <p class="card-description" th:text="${eventView.event.description}">Description</p>
+
+                <div class="stats-row">
+                    <div class="metric-box">
+                        <span class="metric-label">Registrations</span>
+                        <strong th:text="${eventView.totalRegistrations}">0</strong>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Remaining Seats</span>
+                        <strong th:text="${eventView.remainingSeats}">0</strong>
+                    </div>
+                </div>
+
+                <div class="department-breakdown">
+                    <h3>Department Split</h3>
+                    <div th:if="${eventView.registrationsByDepartment.isEmpty()}" class="empty-inline">No registrations yet.</div>
+                    <div class="breakdown-row" th:each="entry : ${eventView.registrationsByDepartment}">
+                        <span th:text="${entry.key}">Department</span>
+                        <strong th:text="${entry.value}">0</strong>
+                    </div>
+                </div>
+
+                <div class="card-actions">
+                    <a class="btn btn-secondary" th:href="@{/admin/events/{id}/edit(id=${eventView.event.id})}">Edit</a>
+                    <form th:action="@{/admin/events/{id}/delete(id=${eventView.event.id})}" method="post">
+                        <button class="btn btn-danger" type="submit">Delete</button>
+                    </form>
+                </div>
+            </article>
+        </section>
+
+        <section class="empty-state glass-panel" th:if="${#lists.isEmpty(eventViews)}">
+            <h3>No events match the current filters</h3>
+            <p>Try clearing one of the filters or create a new event from the dashboard.</p>
+        </section>
+    </main>
+</div>
+</body>
+</html>

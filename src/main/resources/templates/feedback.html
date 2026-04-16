@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Submit Feedback')}"></head>
+<body>
+<div class="page-shell">
+    <div th:replace="~{fragments/layout :: navbar('registrations')}"></div>
+
+    <main class="page-content split-layout">
+        <section class="glass-panel spotlight-card">
+            <p class="eyebrow">Feedback</p>
+            <h1 th:text="${event.title}">Event Title</h1>
+            <p class="hero-text">Share how the event went so organizers can improve future campus experiences.</p>
+            <div class="event-meta stacked">
+                <span th:text="${#temporals.format(event.date, 'dd MMM yyyy, hh:mm a')}">Date</span>
+                <span th:text="${event.department + ' • ' + event.type}">Department</span>
+            </div>
+        </section>
+
+        <section class="glass-panel form-panel">
+            <h2>Tell us what you thought</h2>
+            <form th:action="@{/feedback}" th:object="${feedbackForm}" method="post" class="form-grid">
+                <input type="hidden" th:field="*{eventId}">
+
+                <div class="floating-field">
+                    <select th:field="*{rating}">
+                        <option value="">Select a rating</option>
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Very Good</option>
+                        <option value="3">3 - Good</option>
+                        <option value="2">2 - Fair</option>
+                        <option value="1">1 - Needs Improvement</option>
+                    </select>
+                    <label>Rating</label>
+                    <p class="field-error" th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}"></p>
+                </div>
+
+                <div class="floating-field">
+                    <textarea th:field="*{comments}" rows="6" placeholder=" "></textarea>
+                    <label>Comments</label>
+                    <p class="field-error" th:if="${#fields.hasErrors('comments')}" th:errors="*{comments}"></p>
+                </div>
+
+                <button class="btn btn-primary" type="submit">Submit Feedback</button>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

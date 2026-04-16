@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Login')}"></head>
+<body>
+<div class="page-shell centered-shell">
+    <main class="auth-card glass-panel">
+        <p class="eyebrow">Admin Access</p>
+        <h1>Secure dashboard login</h1>
+        <p class="hero-text">Use the configured admin credentials to manage events, capacity, and registration insights.</p>
+
+        <form th:action="@{/login}" method="post" class="form-grid">
+            <div class="floating-field">
+                <input type="text" name="username" placeholder=" ">
+                <label>Username</label>
+            </div>
+
+            <div class="floating-field">
+                <input type="password" name="password" placeholder=" ">
+                <label>Password</label>
+            </div>
+
+            <div class="toast toast-error" th:if="${param.error}">Invalid username or password.</div>
+            <div class="toast toast-success" th:if="${param.logout}">You have been logged out.</div>
+
+            <button class="btn btn-primary" type="submit">Login to Dashboard</button>
+        </form>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' | College Events'">College Events</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar glass-panel" th:fragment="navbar(activePage)">
+    <a class="brand" th:href="@{/events}">
+        <span class="brand-mark"></span>
+        <span>College Events</span>
+    </a>
+
+    <div class="nav-links">
+        <a th:href="@{/events}" th:classappend="${activePage == 'events'} ? 'active' : ''">Events</a>
+        <a th:href="@{/my-registrations}" th:classappend="${activePage == 'registrations'} ? 'active' : ''">My Registrations</a>
+        <a th:href="@{/admin/events}" th:classappend="${activePage == 'admin'} ? 'active' : ''">Admin</a>
+    </div>
+
+    <div class="nav-actions">
+        <a sec:authorize="!isAuthenticated()" class="btn btn-secondary btn-small" th:href="@{/login}">Admin Login</a>
+        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+            <button class="btn btn-secondary btn-small" type="submit">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<div class="toast-stack" th:fragment="flashMessages">
+    <div class="toast toast-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="toast toast-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+</div>
+</body>
+</html>

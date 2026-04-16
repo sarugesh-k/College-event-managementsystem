@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body>
+<div class="page-shell">
+    <div th:replace="~{fragments/layout :: navbar('admin')}"></div>
+
+    <main class="page-content centered-form-layout">
+        <section class="glass-panel form-panel large-form-panel">
+            <p class="eyebrow">Admin Event Form</p>
+            <h1 th:text="${pageTitle}">Create Event</h1>
+            <form th:action="@{${formAction}}" th:object="${eventForm}" method="post" class="form-grid">
+                <div class="floating-field">
+                    <input th:field="*{title}" type="text" placeholder=" ">
+                    <label>Event Title</label>
+                    <p class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+                </div>
+
+                <div class="floating-field">
+                    <textarea th:field="*{description}" rows="5" placeholder=" "></textarea>
+                    <label>Description</label>
+                    <p class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+                </div>
+
+                <div class="floating-field">
+                    <input th:field="*{date}" type="datetime-local" placeholder=" ">
+                    <label>Event Date & Time</label>
+                    <p class="field-error" th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></p>
+                </div>
+
+                <div class="floating-field">
+                    <input th:field="*{department}" type="text" placeholder=" ">
+                    <label>Department</label>
+                    <p class="field-error" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></p>
+                </div>
+
+                <div class="floating-field">
+                    <input th:field="*{type}" type="text" placeholder=" ">
+                    <label>Event Type</label>
+                    <p class="field-error" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></p>
+                </div>
+
+                <div class="floating-field">
+                    <input th:field="*{capacity}" type="number" min="1" placeholder=" ">
+                    <label>Capacity</label>
+                    <p class="field-error" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></p>
+                </div>
+
+                <div class="card-actions">
+                    <button class="btn btn-primary" type="submit">Save Event</button>
+                    <a class="btn btn-ghost" th:href="@{/admin/events}">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

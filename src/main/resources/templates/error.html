@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body>
+<div class="page-shell centered-shell">
+    <main class="auth-card glass-panel">
+        <p class="eyebrow" th:text="'Error ' + ${statusCode}">Error</p>
+        <h1 th:text="${errorTitle}">Something went wrong</h1>
+        <p class="hero-text" th:text="${errorMessage}">Please try again later.</p>
+        <a class="btn btn-primary" th:href="@{/events}">Return to Events</a>
+    </main>
+</div>
+</body>
+</html>

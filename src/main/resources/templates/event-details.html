@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Event Details')}"></head>
+<body>
+<div class="page-shell">
+    <div th:replace="~{fragments/layout :: navbar('events')}"></div>
+    <div th:replace="~{fragments/layout :: flashMessages}"></div>
+
+    <main class="page-content detail-layout">
+        <section class="glass-panel feature-panel">
+            <div class="card-topline">
+                <span class="pill" th:text="${event.type}">Workshop</span>
+                <span class="muted" th:text="${event.department}">Department</span>
+            </div>
+            <h1 th:text="${event.title}">Event Title</h1>
+            <p class="hero-text" th:text="${event.description}">Description</p>
+
+            <div class="detail-metrics">
+                <div class="metric-box">
+                    <span class="metric-label">Date & Time</span>
+                    <strong th:text="${#temporals.format(event.date, 'dd MMM yyyy, hh:mm a')}">Date</strong>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">Capacity</span>
+                    <strong th:text="${event.capacity} + ' seats'">120 seats</strong>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">Remaining</span>
+                    <strong th:text="${remainingSeats} + ' seats left'">78 seats left</strong>
+                </div>
+            </div>
+
+            <div class="card-actions">
+                <a class="btn btn-primary" th:href="@{/events/{id}/register(id=${event.id})}">Register Now</a>
+                <a class="btn btn-secondary"
+                   th:if="${event.date.isBefore(now)}"
+                   th:href="@{/events/{id}/feedback(id=${event.id})}">Submit Feedback</a>
+                <a class="btn btn-ghost"
+                   sec:authorize="hasRole('ADMIN')"
+                   th:href="@{/admin/events/{id}/edit(id=${event.id})}">Edit Event</a>
+            </div>
+        </section>
+
+        <aside class="glass-panel side-panel">
+            <h2>Feedback Highlights</h2>
+            <div class="review-stack" th:if="${!#lists.isEmpty(feedbackList)}">
+                <article class="review-card" th:each="feedback : ${feedbackList}">
+                    <div class="rating-row">
+                        <span class="pill" th:text="${feedback.rating} + ' / 5'">5 / 5</span>
+                        <span class="muted" th:text="${#temporals.format(feedback.submittedAt, 'dd MMM yyyy')}">Date</span>
+                    </div>
+                    <p th:text="${feedback.comments}">Feedback</p>
+                </article>
+            </div>
+            <div class="empty-inline" th:if="${#lists.isEmpty(feedbackList)}">
+                No feedback submitted yet for this event.
+            </div>
+        </aside>
+    </main>
+</div>
+</body>
+</html>

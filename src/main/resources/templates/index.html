@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Upcoming Events')}"></head>
+<body>
+<div class="page-shell">
+    <div th:replace="~{fragments/layout :: navbar('events')}"></div>
+    <div th:replace="~{fragments/layout :: flashMessages}"></div>
+
+    <main class="page-content">
+        <section class="hero-section glass-panel">
+            <div class="hero-copy">
+                <p class="eyebrow">College Event Management System</p>
+                <h1>Discover workshops, seminars, and culture nights worth showing up for.</h1>
+                <p class="hero-text">
+                    Browse curated upcoming events, register in seconds, and keep your campus experience organized in one elegant dashboard.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" th:href="@{/my-registrations}">Track My Registrations</a>
+                    <a class="btn btn-secondary" th:href="@{/admin/events}">Open Admin Dashboard</a>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card glass-panel">
+                    <span class="stat-value" th:text="${#lists.size(events)}">0</span>
+                    <span class="stat-label">Upcoming Events</span>
+                </div>
+                <div class="stat-card glass-panel">
+                    <span class="stat-value">24/7</span>
+                    <span class="stat-label">Student Access</span>
+                </div>
+                <div class="stat-card glass-panel">
+                    <span class="stat-value">Secure</span>
+                    <span class="stat-label">Admin Controls</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-header">
+            <div>
+                <p class="eyebrow">Upcoming Calendar</p>
+                <h2>Events sorted by date</h2>
+            </div>
+        </section>
+
+        <section class="card-grid" th:if="${!#lists.isEmpty(events)}">
+            <article class="event-card glass-panel" th:each="event : ${events}">
+                <div class="card-topline">
+                    <span class="pill" th:text="${event.type}">Workshop</span>
+                    <span class="muted" th:text="${#temporals.format(event.date, 'dd MMM yyyy, hh:mm a')}">Date</span>
+                </div>
+                <h3 th:text="${event.title}">Event Title</h3>
+                <p class="card-description" th:text="${event.description}">Event description</p>
+                <div class="event-meta">
+                    <span th:text="${event.department}">Department</span>
+                    <span th:text="${event.capacity} + ' seats'">120 seats</span>
+                </div>
+                <div class="card-actions">
+                    <a class="btn btn-primary" th:href="@{/events/{id}/register(id=${event.id})}">Register</a>
+                    <a class="btn btn-ghost" th:href="@{/events/{id}(id=${event.id})}">View Details</a>
+                </div>
+            </article>
+        </section>
+
+        <section class="empty-state glass-panel" th:if="${#lists.isEmpty(events)}">
+            <h3>No upcoming events right now</h3>
+            <p>Admins can publish fresh events from the dashboard when the next program is ready.</p>
+        </section>
+    </main>
+</div>
+</body>
+</html>

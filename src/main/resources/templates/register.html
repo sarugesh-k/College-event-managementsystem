@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Register for Event')}"></head>
+<body>
+<div class="page-shell">
+    <div th:replace="~{fragments/layout :: navbar('events')}"></div>
+
+    <main class="page-content split-layout">
+        <section class="glass-panel spotlight-card">
+            <p class="eyebrow">Registration</p>
+            <h1 th:text="${event.title}">Event Title</h1>
+            <p class="hero-text" th:text="${event.description}">Description</p>
+            <div class="event-meta stacked">
+                <span th:text="${#temporals.format(event.date, 'dd MMM yyyy, hh:mm a')}">Date</span>
+                <span th:text="${event.department + ' • ' + event.type}">Department</span>
+                <span th:text="${event.capacity} + ' total seats'">Capacity</span>
+            </div>
+        </section>
+
+        <section class="glass-panel form-panel">
+            <h2>Reserve your seat</h2>
+            <form th:action="@{/register}" th:object="${registrationForm}" method="post" class="form-grid">
+                <input type="hidden" th:field="*{eventId}">
+
+                <div class="floating-field">
+                    <input th:field="*{studentName}" type="text" placeholder=" ">
+                    <label>Student Name</label>
+                    <p class="field-error" th:if="${#fields.hasErrors('studentName')}" th:errors="*{studentName}"></p>
+                </div>
+
+                <div class="floating-field">
+                    <input th:field="*{email}" type="email" placeholder=" ">
+                    <label>Email Address</label>
+                    <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+                </div>
+
+                <div class="floating-field">
+                    <input th:field="*{department}" type="text" placeholder=" ">
+                    <label>Department</label>
+                    <p class="field-error" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></p>
+                </div>
+
+                <button class="btn btn-primary" type="submit">Complete Registration</button>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>
